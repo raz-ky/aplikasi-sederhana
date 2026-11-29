@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Form Member — SetorData</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body data-page="form">
+    <header class="topbar" id="topbar">
+      <div class="topbar-in">
+        <span class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          </span>
+          SetorData
+        </span>
+        <nav class="mainnav" aria-label="Navigasi utama">
+          <button class="active" aria-current="page">Form</button>
+          <button type="button" data-logout class="cta">Keluar</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="view">
+      <section class="page">
+        <div class="narrow">
+          <div class="page-head rv">
+            <h1>Form Member</h1>
+            <p>User ID: <span class="mono" id="memberIdLabel">—</span></p>
+          </div>
+
+          <div class="card rv d1" id="formCard">
+            <form id="memberForm" novalidate>
+              <div class="field" id="f-nama">
+                <label for="fNama">Nama <span class="req">*</span></label>
+                <input id="fNama" type="text" autocomplete="name" placeholder="Nama lengkap" />
+                <p class="err">Nama wajib diisi.</p>
+              </div>
+              <div class="field" id="f-wa">
+                <label for="fWa">Nomor WhatsApp <span class="req">*</span></label>
+                <input id="fWa" type="tel" inputmode="tel" autocomplete="tel" placeholder="cth. 0812 3456 7890" />
+                <p class="err">Nomor WhatsApp tidak valid. Gunakan format Indonesia, cth. 081234567890.</p>
+              </div>
+              <div class="field" id="f-keterangan">
+                <label for="fKeterangan">Keterangan</label>
+                <textarea id="fKeterangan" placeholder="Tulis keterangan"></textarea>
+              </div>
+              <div class="field" id="f-gambar">
+                <label>Upload Gambar <span class="req">*</span></label>
+                <div class="upload-box" id="uploadBox" role="button" tabindex="0" aria-label="Pilih gambar">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+                  <div class="ub-title">Ketuk untuk memilih gambar</div>
+                  <div class="ub-sub">JPG, PNG, atau WebP · maks. 1,5 MB</div>
+                </div>
+                <input id="imgInput" type="file" accept="image/*" hidden />
+                <div class="upload-preview" id="uploadPreview">
+                  <img id="previewImg" alt="Pratinjau gambar" />
+                  <div class="upload-meta">
+                    <span class="fname" id="fileName"></span>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnRemoveImg">Hapus</button>
+                  </div>
+                </div>
+                <p class="err" id="gambarErr">Gambar wajib diunggah.</p>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px">
+                <span class="session-chip"><span class="dot"></span><span id="sessionLeft">Sesi: 30:00</span></span>
+                <button type="submit" class="btn btn-teal">Kirim</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card success-box rv" id="successBox" style="display:none">
+            <div class="success-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </div>
+            <h2>Data terkirim</h2>
+            <p>Kamu akan keluar otomatis. Kembali ke halaman masuk…</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footerMount"></div>
+    <script src="components/footer.js"></script>
+
+    <div class="tabbar" aria-label="Navigasi bawah">
+      <nav>
+        <button class="active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+          Form
+        </button>
+        <button type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          Keluar
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

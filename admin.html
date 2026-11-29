@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Panel Admin — SetorData</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body data-page="admin">
+    <header class="topbar" id="topbar">
+      <div class="topbar-in">
+        <span class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          </span>
+          SetorData
+        </span>
+        <nav class="mainnav" aria-label="Navigasi utama">
+          <button type="button" data-panel="data" class="active">Data Masuk</button>
+          <button type="button" data-panel="ids">User ID Member</button>
+          <button type="button" data-logout class="cta">Keluar</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="view">
+      <section class="page">
+        <div class="wrap">
+          <div class="page-head rv">
+            <h1>Panel Admin</h1>
+          </div>
+
+          <div class="stats rv d1">
+            <div class="stat"><p class="k">Data Masuk</p><div class="v" id="statData">0</div></div>
+            <div class="stat"><p class="k">User ID Aktif</p><div class="v" id="statAktif">0</div></div>
+            <div class="stat"><p class="k">User ID Terpakai</p><div class="v" id="statTerpakai">0</div></div>
+          </div>
+
+          <div class="admin-tabs rv d1" role="tablist" aria-label="Panel admin">
+            <button type="button" id="tabData" class="active" role="tab" aria-selected="true">Data Masuk</button>
+            <button type="button" id="tabIds" role="tab" aria-selected="false">User ID Member</button>
+          </div>
+
+          <section class="panel on" id="panelData">
+            <div class="sub-list" id="subList"></div>
+          </section>
+
+          <section class="panel" id="panelIds">
+            <div class="card" style="margin-bottom:20px">
+              <h2>Buat User ID Baru</h2>
+              <p class="sub">ID dan kata sandi ini diberikan ke member untuk masuk satu kali.</p>
+              <div class="form-msg" id="createMsg" role="alert"></div>
+              <div class="cred-box" id="credBox">
+                <p class="cb-title">User ID berhasil dibuat</p>
+                <div class="cred-row">
+                  <span class="cred mono" id="credText"></span>
+                  <button type="button" class="btn btn-teal btn-sm" id="btnCopyCred">Salin Kredensial</button>
+                </div>
+              </div>
+              <form id="createIdForm" novalidate>
+                <div class="create-grid">
+                  <div class="field" id="f-newid">
+                    <label for="newId">User ID</label>
+                    <input id="newId" type="text" autocomplete="off" />
+                    <p class="err">User ID wajib diisi.</p>
+                  </div>
+                  <div class="field" id="f-newpass">
+                    <label for="newPass">Kata Sandi</label>
+                    <div class="input-row">
+                      <input id="newPass" type="text" autocomplete="off" />
+                      <button type="button" class="btn btn-soft btn-sm" id="btnRandomPass">Buat Acak</button>
+                    </div>
+                    <p class="err">Kata sandi minimal 6 karakter.</p>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-teal">Buat User ID</button>
+              </form>
+            </div>
+
+            <div style="overflow-x:auto">
+              <table class="id-table">
+                <thead>
+                  <tr><th>User ID</th><th>Kata Sandi</th><th>Status</th><th>Dibuat</th></tr>
+                </thead>
+                <tbody id="idTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="footerMount"></div>
+    <script src="components/footer.js"></script>
+
+    <div class="tabbar" aria-label="Navigasi bawah">
+      <nav>
+        <button type="button" data-panel="data" class="active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18M3 15h18M9 3v18M15 3v18" opacity="0"/><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+          Data
+        </button>
+        <button type="button" data-panel="ids">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 5M17.5 15.3c1.7.7 2.7 2.3 3 4.7"/></svg>
+          User ID
+        </button>
+        <button type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          Keluar
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

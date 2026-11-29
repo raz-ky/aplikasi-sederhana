@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Masuk — SetorData</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body data-page="login">
+    <header class="topbar" id="topbar">
+      <div class="topbar-in">
+        <span class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          </span>
+          SetorData
+        </span>
+      </div>
+    </header>
+
+    <main class="view">
+      <section class="auth">
+        <div class="auth-bg"></div>
+        <div class="auth-shade"></div>
+        <div class="auth-orb orb-a" data-auth-orb="0.55" aria-hidden="true"></div>
+        <div class="auth-orb orb-b" data-auth-orb="-0.35" aria-hidden="true"></div>
+        <div class="auth-ring ring-a" data-auth-orb="0.3" aria-hidden="true"></div>
+        <div class="auth-ring ring-b" data-auth-orb="-0.5" aria-hidden="true"></div>
+        <div class="wrap auth-in">
+          <div class="auth-card rv in">
+            <div class="auth-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></div>
+            <h1>Masuk</h1>
+            <p class="auth-sub">Pilih peran, lalu masukkan kredensial kamu.</p>
+            <div class="role-tabs" role="tablist" aria-label="Pilih peran">
+              <button type="button" id="tabMember" class="active" role="tab" aria-selected="true">Member</button>
+              <button type="button" id="tabAdmin" role="tab" aria-selected="false">Admin</button>
+            </div>
+            <div class="form-msg" id="loginMsg" role="alert"></div>
+            <form id="loginForm" novalidate>
+              <div class="field" id="f-login-id">
+                <label for="loginId" id="loginIdLabel">User ID</label>
+                <input id="loginId" type="text" autocomplete="username" placeholder="cth. MBR-001" />
+                <p class="err">Kolom ini wajib diisi.</p>
+              </div>
+              <div class="field" id="f-login-pass">
+                <label for="loginPass">Kata Sandi</label>
+                <input id="loginPass" type="password" autocomplete="current-password" placeholder="Kata sandi" />
+                <p class="err">Kolom ini wajib diisi.</p>
+              </div>
+              <button type="submit" class="btn btn-teal btn-block">Masuk</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footerMount"></div>
+    <script src="components/footer.js"></script>
+
+    <div class="tabbar" aria-label="Navigasi bawah">
+      <nav>
+        <button class="active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          Masuk
+        </button>
+      </nav>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
